@@ -1,4 +1,12 @@
+import java.util.Properties
+
+val githubProperties = Properties().apply {
+    load(file("github.properties").inputStream())
+}
+
 pluginManagement {
+    includeBuild("codehong-submodule-build-logic/build-logic")
+
     repositories {
         google {
             content {
@@ -7,6 +15,7 @@ pluginManagement {
                 includeGroupByRegex("androidx.*")
             }
         }
+        mavenLocal()
         mavenCentral()
         gradlePluginPortal()
     }
@@ -16,9 +25,27 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        maven("https://repository.map.naver.com/archive/maven")
+
+        maven {
+            url = uri(githubProperties.getProperty("url"))
+            credentials {
+                username = githubProperties.getProperty("username")
+                password = githubProperties.getProperty("token")
+            }
+        }
+    }
+    versionCatalogs {
+        create("libs") {
+            from(files("codehong-submodule-build-logic/gradle/libs.versions.toml"))
+        }
+        create("codehonglibs") {
+            from(files("gradle/codehonglibs.versions.toml"))
+        }
     }
 }
 
 rootProject.name = "codehong-app-crypto-currency"
 include(":app")
- 
+include(":domain")
+include(":data")
