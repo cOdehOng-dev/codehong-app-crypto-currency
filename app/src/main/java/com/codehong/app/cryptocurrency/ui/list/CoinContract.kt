@@ -1,4 +1,4 @@
-package com.codehong.app.cryptocurrency.ui
+package com.codehong.app.cryptocurrency.ui.list
 
 import com.codehong.app.cryptocurrency.domain.model.CoinInfo
 import com.codehong.library.architecture.mvi.ViewEvent

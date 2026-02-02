@@ -16,10 +16,8 @@
         android:usesCleartextTraffic="true"
         android:theme="@style/CodeHongCryptoCurrency">
         <activity
-            android:name=".ui.MainActivity"
-            android:exported="true"
-            android:label="@string/app_name"
-            android:theme="@style/CodeHongCryptoCurrency">
+            android:name=".ui.list.CoinListActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

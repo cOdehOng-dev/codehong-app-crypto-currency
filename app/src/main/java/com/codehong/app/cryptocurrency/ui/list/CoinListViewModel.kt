@@ -1,4 +1,4 @@
-package com.codehong.app.cryptocurrency.ui
+package com.codehong.app.cryptocurrency.ui.list
 
 import android.app.Application
 import androidx.lifecycle.viewModelScope
@@ -10,7 +10,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class MainViewModel @Inject constructor(
+class CoinListViewModel @Inject constructor(
     application: Application,
     private val useCase: CoinUseCase
 ) : BaseViewModel<CoinListEvent, CoinListState, CoinListEffect>(application) {

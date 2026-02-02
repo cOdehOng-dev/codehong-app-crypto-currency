@@ -1,4 +1,4 @@
-package com.codehong.app.cryptocurrency.ui
+package com.codehong.app.cryptocurrency.ui.list
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
