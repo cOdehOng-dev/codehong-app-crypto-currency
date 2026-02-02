@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.codehong.android.hilt)
     alias(libs.plugins.codehong.android.room)
     alias(libs.plugins.secrets.gradle.plugin)
+    alias(libs.plugins.codehong.android.network)
 }
 
 android {
@@ -23,10 +24,13 @@ secrets {
 }
 
 dependencies {
-    implementation(codehonglibs.widget)
-    implementation(codehonglibs.network)
     implementation(project(":data"))
     implementation(project(":domain"))
+
+    implementation(codehonglibs.widget)
+    implementation(codehonglibs.network)
+    implementation(codehonglibs.architecture)
+    implementation(codehonglibs.util)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
